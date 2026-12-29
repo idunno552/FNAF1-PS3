@@ -1,0 +1,16 @@
+# Only source, build scripts and project documentation belong in Git.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CMakeLists.txt
+!/src/
+/src/**
+!/src/**/
+!/src/**/*.c
+!/src/**/*.h
+!/src/**/*.fcg
+!/src/**/*.vcg
+!/tools/
+/tools/*
+!/tools/*.py
