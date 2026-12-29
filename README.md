@@ -18,10 +18,6 @@ An unofficial homebrew port for PlayStation 3. The Night 1 release uses title ID
 
 ## Local PS3 package
 
-The final Night 1 build uses `FNAF_FRESH_START=ON` and title ID `FNAF10059`.
-The Select shortcut and USB logging are disabled. The PS3DK target is
-`fnaf1_ps3_frontend_pkg`. The local output is `outputs/fnaf 1 ps3.pkg`.
-
 This repository is source only. Building requires the local generated headers,
 prepared runtime assets and packaging artwork. These files, game audio, saves,
 and packages are excluded from version control.
