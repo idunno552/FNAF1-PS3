@@ -1,0 +1,21 @@
+// Two original pixels per ARGB texel. Decode before interpolation so
+// neighbouring palette indices never blend into an unrelated colour.
+float4 lookup(float2 pixel, uniform sampler2D pairs, uniform sampler2D colors)
+{
+    float2 p = clamp(pixel, float2(0.0, 0.0), float2(959.0, 431.0));
+    float2 uv = (p + 0.5) * float2(1.0/960.0, 1.0/432.0);
+    float4 packedPair = tex2D(pairs, uv);
+    float2 index = lerp(packedPair.rg, packedPair.ba, frac(p.x * 0.5) * 2.0);
+    return tex2D(colors, (index * 255.0 + 0.5) * float2(1.0/256.0, 1.0/152.0));
+}
+
+void main(float2 uv : TEXCOORD0, uniform sampler2D pairs : TEXUNIT0,
+          uniform sampler2D colors : TEXUNIT1, out float4 result : COLOR)
+{
+    float2 pos = uv * float2(960.0, 432.0) - 0.5;
+    float2 p = floor(pos);
+    float2 f = frac(pos);
+    float4 top = lerp(lookup(p, pairs, colors), lookup(p + float2(1,0), pairs, colors), f.x);
+    float4 bottom = lerp(lookup(p + float2(0,1), pairs, colors), lookup(p + float2(1,1), pairs, colors), f.x);
+    result = lerp(top, bottom, f.y);
+}
