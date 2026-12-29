@@ -1,7 +1,7 @@
 # Five Nights at Freddy's for PS3
 
 An unofficial homebrew port for PlayStation 3. The Night 1 release uses title ID
-`FNAF10059`. A homebrew-enabled PS3 or RPCS3 is required. The PKG is in Releases.
+`FNAF10059`. A homebrew-enabled PS3 is required. The PKG is in Releases.
 
 ## Default controls
 
